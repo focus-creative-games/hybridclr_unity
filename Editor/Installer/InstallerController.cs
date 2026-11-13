@@ -144,16 +144,8 @@ namespace HybridCLR.Installer
             {
                 Debug.Log($"application path:{EditorApplication.applicationPath} {EditorApplication.applicationContentsPath}");
 #if NEW_IL2CPP_PATH
-#if UNITY_IOS
-                string platformDirName = "iOSSupport";
-#elif UNITY_TVOS
-                string platformDirName = "AppleTVSupport";
-#elif UNITY_VISIONOS
-                string platformDirName = "VisionOSPlayer";
-#else
-                string platformDirName = "iOSSupport";
-#endif
-                return $"{EditorApplication.applicationContentsPath}/../../PlaybackEngines/{platformDirName}/il2cpp";
+                // The editor ships a shared toolchain; installation must not depend on a player module.
+                return $"{EditorApplication.applicationContentsPath}/Resources/Scripting/il2cpp";
 #else
                 return $"{EditorApplication.applicationContentsPath}/il2cpp";
 #endif
@@ -232,6 +224,24 @@ namespace HybridCLR.Installer
 
         private void RunInitLocalIl2CppData(string editorIl2cppPath, string libil2cppWithHybridclrSourceDir)
         {
+            if (!Directory.Exists(editorIl2cppPath))
+            {
+                throw new DirectoryNotFoundException($"Unity IL2CPP directory not found: {editorIl2cppPath}");
+            }
+#if NEW_IL2CPP_PATH
+            // Prefer the editor's ready-to-use deploy directory. Older layouts may split it by host architecture.
+            string architectureDeployDir = null;
+            if (!Directory.Exists($"{editorIl2cppPath}/build/deploy"))
+            {
+                string architectureDirName = RuntimeInformation.ProcessArchitecture == Architecture.Arm || RuntimeInformation.ProcessArchitecture == Architecture.Arm64
+                    ? "deploy_arm64" : "deploy_x86_64";
+                architectureDeployDir = $"{editorIl2cppPath}/build/{architectureDirName}";
+                if (!Directory.Exists(architectureDeployDir))
+                {
+                    throw new DirectoryNotFoundException($"Unity IL2CPP deployment tools not found: {architectureDeployDir}");
+                }
+            }
+#endif
             string workDir = SettingsUtil.HybridCLRDataDir;
             Directory.CreateDirectory(workDir);
 
@@ -245,14 +255,9 @@ namespace HybridCLR.Installer
             // copy il2cpp
             DirectoryUtil.CopyDir(editorIl2cppPath, SettingsUtil.LocalIl2CppDir, true);
 #if NEW_IL2CPP_PATH
-            string buildDir = $"{SettingsUtil.LocalIl2CppDir}/build";
-            if (RuntimeInformation.ProcessArchitecture == Architecture.Arm || RuntimeInformation.ProcessArchitecture == Architecture.Arm64)
+            if (architectureDeployDir != null)
             {
-                DirectoryUtil.CopyDir($"{buildDir}/deploy_arm64", $"{buildDir}/deploy", false);
-            }
-            else
-            {
-                DirectoryUtil.CopyDir($"{buildDir}/deploy_x86_64", $"{buildDir}/deploy", false);
+                DirectoryUtil.CopyDir(architectureDeployDir, $"{SettingsUtil.LocalIl2CppDir}/build/deploy", false);
             }
 #endif
 

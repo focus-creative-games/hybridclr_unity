@@ -41,4 +41,3 @@ namespace HybridCLR.Utils
         }
     }
 }
-

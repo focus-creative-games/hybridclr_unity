@@ -1,3 +1,23 @@
+// Copyright 2026 Code Philosophy
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
 #if (UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
 using System;
 using System.Collections.Generic;
@@ -41,15 +61,15 @@ namespace MonoHook
         {
             if (!jit_write_protect_supported)
             {
-                fixed(void * pSrc = &src[0])
+                fixed (void* pSrc = &src[0])
                 {
                     MemCpy(pDst, pSrc, src.Length);
                 }
 
                 return;
             }
-            
-            fixed(void * p = &src[0])
+
+            fixed (void* p = &src[0])
             {
                 memcpy_jit(new IntPtr(pDst), new IntPtr(p), src.Length);
             }
@@ -58,9 +78,13 @@ namespace MonoHook
         /// <summary>
         /// set flags of address to `read write execute`
         /// </summary>
-        public static void SetAddrFlagsToRWX(IntPtr ptr, int size) { }
+        public static void SetAddrFlagsToRWX(IntPtr ptr, int size)
+        {
+        }
 
-        public static void FlushICache(void* code, int size) { }
+        public static void FlushICache(void* code, int size)
+        {
+        }
 
         public static KeyValuePair<long, long> GetPageAlignedAddr(long code, int size)
         {
@@ -101,7 +125,8 @@ namespace MonoHook
                     count++;
                 }
             }
-        END:;
+        END:
+            ;
             return sb.ToString();
         }
 

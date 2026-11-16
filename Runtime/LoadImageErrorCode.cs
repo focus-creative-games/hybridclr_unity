@@ -36,4 +36,3 @@ namespace HybridCLR
         UNMATCH_FORMAT_VARIANT,
     };
 }
-

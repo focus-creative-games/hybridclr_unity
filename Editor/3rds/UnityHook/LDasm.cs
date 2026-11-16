@@ -1,10 +1,30 @@
+// Copyright 2026 Code Philosophy
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
 using System;
 using System.Runtime.InteropServices;
 
 namespace DotNetDetour
 {
     /// <summary>
-    /// 用于计算汇编指令长度，使用的是BlackBone的LDasm.c中的算法，我把他翻译成C#了
+    /// Calculates instruction lengths using the algorithm from BlackBone LDasm.c, translated to C#.
     /// </summary>
     public unsafe class LDasm
     {
@@ -61,7 +81,7 @@ namespace DotNetDetour
             /* 0D */    OP_DATA_I16_I32,
             /* 0E */    OP_NONE,
             /* 0F */    OP_NONE,
-    
+
             /* 10 */    OP_MODRM,
             /* 11 */    OP_MODRM,
             /* 12 */    OP_MODRM,
@@ -78,7 +98,7 @@ namespace DotNetDetour
             /* 1D */    OP_DATA_I16_I32,
             /* 1E */    OP_NONE,
             /* 1F */    OP_NONE,
-    
+
             /* 20 */    OP_MODRM,
             /* 21 */    OP_MODRM,
             /* 22 */    OP_MODRM,
@@ -95,7 +115,7 @@ namespace DotNetDetour
             /* 2D */    OP_DATA_I16_I32,
             /* 2E */    OP_PREFIX,
             /* 2F */    OP_NONE,
-    
+
             /* 30 */    OP_MODRM,
             /* 31 */    OP_MODRM,
             /* 32 */    OP_MODRM,
@@ -112,7 +132,7 @@ namespace DotNetDetour
             /* 3D */    OP_DATA_I16_I32,
             /* 3E */    OP_PREFIX,
             /* 3F */    OP_NONE,
-    
+
             /* 40 */    OP_NONE,
             /* 41 */    OP_NONE,
             /* 42 */    OP_NONE,
@@ -129,7 +149,7 @@ namespace DotNetDetour
             /* 4D */    OP_NONE,
             /* 4E */    OP_NONE,
             /* 4F */    OP_NONE,
-    
+
             /* 50 */    OP_NONE,
             /* 51 */    OP_NONE,
             /* 52 */    OP_NONE,
@@ -147,7 +167,7 @@ namespace DotNetDetour
             /* 5E */    OP_NONE,
             /* 5F */    OP_NONE,
             /* 60 */    OP_NONE,
-    
+
             /* 61 */    OP_NONE,
             /* 62 */    OP_MODRM,
             /* 63 */    OP_MODRM,
@@ -163,7 +183,7 @@ namespace DotNetDetour
             /* 6D */    OP_NONE,
             /* 6E */    OP_NONE,
             /* 6F */    OP_NONE,
-    
+
             /* 70 */    OP_RELATIVE | OP_DATA_I8,
             /* 71 */    OP_RELATIVE | OP_DATA_I8,
             /* 72 */    OP_RELATIVE | OP_DATA_I8,
@@ -180,7 +200,7 @@ namespace DotNetDetour
             /* 7D */    OP_RELATIVE | OP_DATA_I8,
             /* 7E */    OP_RELATIVE | OP_DATA_I8,
             /* 7F */    OP_RELATIVE | OP_DATA_I8,
-    
+
             /* 80 */    OP_MODRM | OP_DATA_I8,
             /* 81 */    OP_MODRM | OP_DATA_I16_I32,
             /* 82 */    OP_MODRM | OP_DATA_I8,
@@ -197,7 +217,7 @@ namespace DotNetDetour
             /* 8D */    OP_MODRM,
             /* 8E */    OP_MODRM,
             /* 8F */    OP_MODRM,
-    
+
             /* 90 */    OP_NONE,
             /* 91 */    OP_NONE,
             /* 92 */    OP_NONE,
@@ -214,7 +234,7 @@ namespace DotNetDetour
             /* 9D */    OP_NONE,
             /* 9E */    OP_NONE,
             /* 9F */    OP_NONE,
-    
+
             /* A0 */    OP_DATA_I8,
             /* A1 */    OP_DATA_I16_I32_I64,
             /* A2 */    OP_DATA_I8,
@@ -231,7 +251,7 @@ namespace DotNetDetour
             /* AD */    OP_NONE,
             /* AE */    OP_NONE,
             /* AF */    OP_NONE,
-    
+
             /* B0 */    OP_DATA_I8,
             /* B1 */    OP_DATA_I8,
             /* B2 */    OP_DATA_I8,
@@ -248,7 +268,7 @@ namespace DotNetDetour
             /* BD */    OP_DATA_I16_I32_I64,
             /* BE */    OP_DATA_I16_I32_I64,
             /* BF */    OP_DATA_I16_I32_I64,
-    
+
             /* C0 */    OP_MODRM | OP_DATA_I8,
             /* C1 */    OP_MODRM | OP_DATA_I8,
             /* C2 */    OP_DATA_I16,
@@ -265,7 +285,7 @@ namespace DotNetDetour
             /* CD */    OP_DATA_I8,
             /* CE */    OP_NONE,
             /* CF */    OP_NONE,
-    
+
             /* D0 */    OP_MODRM,
             /* D1 */    OP_MODRM,
             /* D2 */    OP_MODRM,
@@ -282,7 +302,7 @@ namespace DotNetDetour
             /* DD */    OP_MODRM,
             /* DE */    OP_MODRM,
             /* DF */    OP_MODRM,
-    
+
             /* E0 */    OP_RELATIVE | OP_DATA_I8,
             /* E1 */    OP_RELATIVE | OP_DATA_I8,
             /* E2 */    OP_RELATIVE | OP_DATA_I8,
@@ -299,7 +319,7 @@ namespace DotNetDetour
             /* ED */    OP_NONE,
             /* EE */    OP_NONE,
             /* EF */    OP_NONE,
-    
+
             /* F0 */    OP_PREFIX,
             /* F1 */    OP_NONE,
             /* F2 */    OP_PREFIX,
@@ -336,7 +356,7 @@ namespace DotNetDetour
             /* 0F0D */    OP_MODRM,
             /* 0F0E */    OP_INVALID,
             /* 0F0F */    OP_MODRM | OP_DATA_I8,        //3Dnow
-    
+
             /* 0F10 */    OP_MODRM,
             /* 0F11 */    OP_MODRM,
             /* 0F12 */    OP_MODRM,
@@ -353,7 +373,7 @@ namespace DotNetDetour
             /* 0F1D */    OP_INVALID,
             /* 0F1E */    OP_INVALID,
             /* 0F1F */    OP_NONE,
-    
+
             /* 0F20 */    OP_MODRM,
             /* 0F21 */    OP_MODRM,
             /* 0F22 */    OP_MODRM,
@@ -370,7 +390,7 @@ namespace DotNetDetour
             /* 0F2D */    OP_MODRM,
             /* 0F2E */    OP_MODRM,
             /* 0F2F */    OP_MODRM,
-    
+
             /* 0F30 */    OP_NONE,
             /* 0F31 */    OP_NONE,
             /* 0F32 */    OP_NONE,
@@ -379,7 +399,7 @@ namespace DotNetDetour
             /* 0F35 */    OP_NONE,
             /* 0F36 */    OP_INVALID,
             /* 0F37 */    OP_NONE,
-            /* 0F38 */    OP_MODRM | OP_EXTENDED, 
+            /* 0F38 */    OP_MODRM | OP_EXTENDED,
             /* 0F39 */    OP_INVALID,
             /* 0F3A */    OP_MODRM | OP_EXTENDED | OP_DATA_I8,
             /* 0F3B */    OP_INVALID,
@@ -387,7 +407,7 @@ namespace DotNetDetour
             /* 0F3D */    OP_INVALID,
             /* 0F3E */    OP_INVALID,
             /* 0F3F */    OP_INVALID,
-    
+
             /* 0F40 */    OP_MODRM,
             /* 0F41 */    OP_MODRM,
             /* 0F42 */    OP_MODRM,
@@ -404,7 +424,7 @@ namespace DotNetDetour
             /* 0F4D */    OP_MODRM,
             /* 0F4E */    OP_MODRM,
             /* 0F4F */    OP_MODRM,
-    
+
             /* 0F50 */    OP_MODRM,
             /* 0F51 */    OP_MODRM,
             /* 0F52 */    OP_MODRM,
@@ -421,7 +441,7 @@ namespace DotNetDetour
             /* 0F5D */    OP_MODRM,
             /* 0F5E */    OP_MODRM,
             /* 0F5F */    OP_MODRM,
-    
+
             /* 0F60 */    OP_MODRM,
             /* 0F61 */    OP_MODRM,
             /* 0F62 */    OP_MODRM,
@@ -438,7 +458,7 @@ namespace DotNetDetour
             /* 0F6D */    OP_MODRM,
             /* 0F6E */    OP_MODRM,
             /* 0F6F */    OP_MODRM,
-    
+
             /* 0F70 */    OP_MODRM | OP_DATA_I8,
             /* 0F71 */    OP_MODRM | OP_DATA_I8,
             /* 0F72 */    OP_MODRM | OP_DATA_I8,
@@ -455,7 +475,7 @@ namespace DotNetDetour
             /* 0F7D */    OP_MODRM,
             /* 0F7E */    OP_MODRM,
             /* 0F7F */    OP_MODRM,
-    
+
             /* 0F80 */    OP_RELATIVE | OP_DATA_I16_I32,
             /* 0F81 */    OP_RELATIVE | OP_DATA_I16_I32,
             /* 0F82 */    OP_RELATIVE | OP_DATA_I16_I32,
@@ -472,7 +492,7 @@ namespace DotNetDetour
             /* 0F8D */    OP_RELATIVE | OP_DATA_I16_I32,
             /* 0F8E */    OP_RELATIVE | OP_DATA_I16_I32,
             /* 0F8F */    OP_RELATIVE | OP_DATA_I16_I32,
-    
+
             /* 0F90 */    OP_MODRM,
             /* 0F91 */    OP_MODRM,
             /* 0F92 */    OP_MODRM,
@@ -489,7 +509,7 @@ namespace DotNetDetour
             /* 0F9D */    OP_MODRM,
             /* 0F9E */    OP_MODRM,
             /* 0F9F */    OP_MODRM,
-    
+
             /* 0FA0 */    OP_NONE,
             /* 0FA1 */    OP_NONE,
             /* 0FA2 */    OP_NONE,
@@ -506,7 +526,7 @@ namespace DotNetDetour
             /* 0FAD */    OP_MODRM,
             /* 0FAE */    OP_MODRM,
             /* 0FAF */    OP_MODRM,
-    
+
             /* 0FB0 */    OP_MODRM,
             /* 0FB1 */    OP_MODRM,
             /* 0FB2 */    OP_MODRM,
@@ -523,7 +543,7 @@ namespace DotNetDetour
             /* 0FBD */    OP_MODRM,
             /* 0FBE */    OP_MODRM,
             /* 0FBF */    OP_MODRM,
-    
+
             /* 0FC0 */    OP_MODRM,
             /* 0FC1 */    OP_MODRM,
             /* 0FC2 */    OP_MODRM | OP_DATA_I8,
@@ -540,7 +560,7 @@ namespace DotNetDetour
             /* 0FCD */    OP_NONE,
             /* 0FCE */    OP_NONE,
             /* 0FCF */    OP_NONE,
-    
+
             /* 0FD0 */    OP_MODRM,
             /* 0FD1 */    OP_MODRM,
             /* 0FD2 */    OP_MODRM,
@@ -557,7 +577,7 @@ namespace DotNetDetour
             /* 0FDD */    OP_MODRM,
             /* 0FDE */    OP_MODRM,
             /* 0FDF */    OP_MODRM,
-    
+
             /* 0FE0 */    OP_MODRM,
             /* 0FE1 */    OP_MODRM,
             /* 0FE2 */    OP_MODRM,
@@ -574,7 +594,7 @@ namespace DotNetDetour
             /* 0FED */    OP_MODRM,
             /* 0FEE */    OP_MODRM,
             /* 0FEF */    OP_MODRM,
-    
+
             /* 0FF0 */    OP_MODRM,
             /* 0FF1 */    OP_MODRM,
             /* 0FF2 */    OP_MODRM,
@@ -604,14 +624,14 @@ namespace DotNetDetour
         }
 
         /// <summary>
-        /// 计算大于等于 size 字节的最少指令的长度
+        /// Calculates the smallest instruction-aligned length covering at least size bytes.
         /// </summary>
         /// <param name="code"></param>
         /// <returns></returns>
         public static uint SizeofMinNumByte(void* code, int size)
         {
             if (IsARM())
-                return (uint)((size + 3) / 4) * 4; // 此为 jit 模式下的长度，不再支持 thumb
+                return (uint)((size + 3) / 4) * 4; // Instruction length in JIT mode; Thumb is no longer supported.
 
             uint Length;
             byte* pOpcode;
@@ -696,7 +716,7 @@ namespace DotNetDetour
         }
 
         /// <summary>
-        /// 计算 thumb 指令长度
+        /// Calculates the length of a Thumb instruction.
         /// </summary>
         /// <param name="code"></param>
         /// <param name="size"></param>
@@ -746,7 +766,8 @@ namespace DotNetDetour
                     pr_66 = 1;
                 if (*p == 0x67)
                     pr_67 = 1;
-                p++; s++;
+                p++;
+                s++;
                 ld.flags |= F_PREFIX;
                 if (s == 15)
                 {
@@ -761,7 +782,8 @@ namespace DotNetDetour
                 ld.rex = *p;
                 rexw = (byte)((ld.rex >> 3) & 1);
                 ld.flags |= F_REX;
-                p++; s++;
+                p++;
+                s++;
             }
 
             /* can be only one REX prefix */
@@ -775,12 +797,14 @@ namespace DotNetDetour
             /* phase 2: parse opcode */
             ld.opcd_offset = (byte)(p - (byte*)code);
             ld.opcd_size = 1;
-            op = *p++; s++;
+            op = *p++;
+            s++;
 
             /* is 2 byte opcode? */
             if (op == 0x0F)
             {
-                op = *p++; s++;
+                op = *p++;
+                s++;
                 ld.opcd_size++;
                 f = cflags_ex(op);
                 if ((f & OP_INVALID) != 0)
@@ -791,7 +815,8 @@ namespace DotNetDetour
                 /* for SSE instructions */
                 if ((f & OP_EXTENDED) != 0)
                 {
-                    op = *p++; s++;
+                    op = *p++;
+                    s++;
                     ld.opcd_size++;
                 }
             }
@@ -810,7 +835,8 @@ namespace DotNetDetour
                 byte ro = (byte)((*p & 0x38) >> 3);
                 byte rm = (byte)(*p & 7);
 
-                ld.modrm = *p++; s++;
+                ld.modrm = *p++;
+                s++;
                 ld.flags |= F_MODRM;
 
                 /* in F6,F7 opcodes immediate data present if R/O == 0 */
@@ -822,7 +848,8 @@ namespace DotNetDetour
                 /* is SIB byte exist? */
                 if (mod != 3 && rm == 4 && !(!is64 && pr_67 != 0))
                 {
-                    ld.sib = *p++; s++;
+                    ld.sib = *p++;
+                    s++;
                     ld.flags |= F_SIB;
 
                     /* if base == 5 and mod == 0 */
@@ -834,38 +861,38 @@ namespace DotNetDetour
 
                 switch (mod)
                 {
-                case 0:
-                if (is64)
-                {
-                    if (rm == 5)
-                    {
-                        ld.disp_size = 4;
+                    case 0:
                         if (is64)
-                            ld.flags |= F_RELATIVE;
-                    }
-                }
-                else if (pr_67 != 0)
-                {
-                    if (rm == 6)
-                        ld.disp_size = 2;
-                }
-                else
-                {
-                    if (rm == 5)
-                        ld.disp_size = 4;
-                }
-                break;
-                case 1:
-                ld.disp_size = 1;
-                break;
-                case 2:
-                if (is64)
-                    ld.disp_size = 4;
-                else if (pr_67 != 0)
-                    ld.disp_size = 2;
-                else
-                    ld.disp_size = 4;
-                break;
+                        {
+                            if (rm == 5)
+                            {
+                                ld.disp_size = 4;
+                                if (is64)
+                                    ld.flags |= F_RELATIVE;
+                            }
+                        }
+                        else if (pr_67 != 0)
+                        {
+                            if (rm == 6)
+                                ld.disp_size = 2;
+                        }
+                        else
+                        {
+                            if (rm == 5)
+                                ld.disp_size = 4;
+                        }
+                        break;
+                    case 1:
+                        ld.disp_size = 1;
+                        break;
+                    case 2:
+                        if (is64)
+                            ld.disp_size = 4;
+                        else if (pr_67 != 0)
+                            ld.disp_size = 2;
+                        else
+                            ld.disp_size = 4;
+                        break;
                 }
 
                 if (ld.disp_size > 0)

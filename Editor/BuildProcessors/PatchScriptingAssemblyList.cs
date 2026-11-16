@@ -81,7 +81,7 @@ namespace HybridCLR.BuildProcessors
 
         public string GenerateAdditionalLinkXmlFile(UnityEditor.Build.Reporting.BuildReport report, UnityEditor.UnityLinker.UnityLinkerBuildPipelineData data)
         {
-            string path = $"{SettingsUtil.ProjectDir}/Library/PlayerDataCache/PS5/Data"; 
+            string path = $"{SettingsUtil.ProjectDir}/Library/PlayerDataCache/PS5/Data";
             PathScriptingAssembilesFile(path);
             return null;
         }

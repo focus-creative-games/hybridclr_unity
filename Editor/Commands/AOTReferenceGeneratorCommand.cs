@@ -69,7 +69,7 @@ namespace HybridCLR.Commands
         /// Calculate generic references in hot update code, but exclude existing generic references in AOT
         /// </summary>
         /// <param name="target"></param>
-        /// 
+        ///
         public static void GeneratedAOTGenericReferenceExcludeExistsAOTClassAndMethods(BuildTarget target)
         {
 

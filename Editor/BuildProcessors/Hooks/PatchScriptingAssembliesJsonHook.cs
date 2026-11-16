@@ -52,8 +52,8 @@ namespace HybridCLR.BuildProcessors.Hooks
 
         private static string BuildMainWindowTitle()
         {
-        var cacheDir = $"{Application.dataPath}/../Library/PlayerDataCache";
-        if (Directory.Exists(cacheDir))
+            var cacheDir = $"{Application.dataPath}/../Library/PlayerDataCache";
+            if (Directory.Exists(cacheDir))
             {
                 foreach (var tempJsonPath in Directory.GetDirectories(cacheDir, "*", SearchOption.TopDirectoryOnly))
                 {

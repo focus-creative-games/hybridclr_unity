@@ -70,13 +70,19 @@ namespace HybridCLR.Commands
         {
             switch (target)
             {
-            case BuildTarget.StandaloneWindows:
-            case BuildTarget.StandaloneWindows64: return $"{buildDir}/{PlayerSettings.productName}.exe";
-            case BuildTarget.StandaloneOSX: return buildDir;
-            case BuildTarget.iOS: return buildDir;
-            case BuildTarget.Android: return buildDir;
-            case BuildTarget.StandaloneLinux64: return $"{buildDir}/{PlayerSettings.productName}";
-            default: return buildDir;
+                case BuildTarget.StandaloneWindows:
+                case BuildTarget.StandaloneWindows64:
+                    return $"{buildDir}/{PlayerSettings.productName}.exe";
+                case BuildTarget.StandaloneOSX:
+                    return buildDir;
+                case BuildTarget.iOS:
+                    return buildDir;
+                case BuildTarget.Android:
+                    return buildDir;
+                case BuildTarget.StandaloneLinux64:
+                    return $"{buildDir}/{PlayerSettings.productName}";
+                default:
+                    return buildDir;
             }
         }
 
@@ -109,29 +115,29 @@ namespace HybridCLR.Commands
 
                 switch (target)
                 {
-                case BuildTarget.StandaloneWindows:
-                case BuildTarget.StandaloneWindows64:
-                {
+                    case BuildTarget.StandaloneWindows:
+                    case BuildTarget.StandaloneWindows64:
+                    {
 #if UNITY_EDITOR_WIN
-                    UnityEditor.WindowsStandalone.UserBuildSettings.createSolution = true;
+                        UnityEditor.WindowsStandalone.UserBuildSettings.createSolution = true;
 #endif
-                    break;
-                }
-                case BuildTarget.StandaloneOSX:
-                {
+                        break;
+                    }
+                    case BuildTarget.StandaloneOSX:
+                    {
 #if UNITY_EDITOR_OSX
                         UnityEditor.OSXStandalone.UserBuildSettings.createXcodeProject = true;
 #endif
-                    break;
-                }
+                        break;
+                    }
 #if TUANJIE_2022_3_OR_NEWER
                     case BuildTarget.HMIAndroid:
 #endif
-                case BuildTarget.Android:
-                {
-                    EditorUserBuildSettings.exportAsGoogleAndroidProject = true;
-                    break;
-                }
+                    case BuildTarget.Android:
+                    {
+                        EditorUserBuildSettings.exportAsGoogleAndroidProject = true;
+                        break;
+                    }
 #if TUANJIE_2022_3_OR_NEWER
                     case BuildTarget.OpenHarmony:
                     {
@@ -172,29 +178,29 @@ namespace HybridCLR.Commands
 
                 switch (target)
                 {
-                case BuildTarget.StandaloneWindows:
-                case BuildTarget.StandaloneWindows64:
-                {
+                    case BuildTarget.StandaloneWindows:
+                    case BuildTarget.StandaloneWindows64:
+                    {
 #if UNITY_EDITOR_WIN
-                    UnityEditor.WindowsStandalone.UserBuildSettings.createSolution = oldCreateSolution;
+                        UnityEditor.WindowsStandalone.UserBuildSettings.createSolution = oldCreateSolution;
 #endif
-                    break;
-                }
-                case BuildTarget.StandaloneOSX:
-                {
+                        break;
+                    }
+                    case BuildTarget.StandaloneOSX:
+                    {
 #if UNITY_EDITOR_OSX
-                            UnityEditor.OSXStandalone.UserBuildSettings.createXcodeProject = oldCreateSolution;
+                        UnityEditor.OSXStandalone.UserBuildSettings.createXcodeProject = oldCreateSolution;
 #endif
-                    break;
-                }
+                        break;
+                    }
 #if TUANJIE_2022_3_OR_NEWER
                     case BuildTarget.HMIAndroid:
 #endif
-                case BuildTarget.Android:
-                {
-                    EditorUserBuildSettings.exportAsGoogleAndroidProject = oldExportAndroidProj;
-                    break;
-                }
+                    case BuildTarget.Android:
+                    {
+                        EditorUserBuildSettings.exportAsGoogleAndroidProject = oldExportAndroidProj;
+                        break;
+                    }
 #if TUANJIE_2022_3_OR_NEWER
                     case BuildTarget.OpenHarmony:
                     {

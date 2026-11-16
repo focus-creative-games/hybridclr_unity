@@ -1,3 +1,23 @@
+// Copyright 2026 Code Philosophy
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
 #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
 using System;
 using System.Collections.Generic;
@@ -55,7 +75,7 @@ namespace MonoHook
             bool ret = VirtualProtect(ptr, (uint)size, Protection.PAGE_EXECUTE_READWRITE, out oldProtect);
             UnityEngine.Debug.Assert(ret);
 #else
-            SetMemPerms(ptr,(ulong)size,MmapProts.PROT_READ | MmapProts.PROT_WRITE | MmapProts.PROT_EXEC);
+            SetMemPerms(ptr, (ulong)size, MmapProts.PROT_READ | MmapProts.PROT_WRITE | MmapProts.PROT_EXEC);
 #endif
         }
 
@@ -110,7 +130,8 @@ namespace MonoHook
                     count++;
                 }
             }
-            END:;
+        END:
+            ;
             return sb.ToString();
         }
 
@@ -157,7 +178,7 @@ namespace MonoHook
             0x0B, 0xD0, 0xA0, 0xE1,                             // MOV             SP, R11
             0x00, 0x88, 0xBD, 0xE8,                             // POP             {R11,PC}
 
-            //                         __clear_cache                           ; CODE XREF: j___clear_cache+8↑j
+            //                         __clear_cache                           ; CODE XREF: j___clear_cache+8(up)j
             0x80, 0x00, 0x2D, 0xE9,                             // PUSH            { R7 }
             0x02, 0x70, 0x00, 0xE3, 0x0F, 0x70, 0x40, 0xE3,     // MOV             R7, #0xF0002
             0x00, 0x20, 0xA0, 0xE3,                             // MOV             R2, #0
@@ -183,7 +204,7 @@ namespace MonoHook
             0x08, 0xF5, 0x7E, 0x92,                             // AND             X8, X8, #0xFFFFFFFFFFFFFFFC
             0xE8, 0x0B, 0x00, 0xF9,                             // STR             X8, [SP,#0x30+var_20]
 
-            //                              loc_590                                 ; CODE XREF: mono_arch_flush_icache(uchar*, int)+58↓j
+            //                              loc_590                                 ; CODE XREF: mono_arch_flush_icache(uchar*, int)+58(down)j
             0xE8, 0x0B, 0x40, 0xF9,                             // LDR             X8, [SP,#0x30+var_20]
             0xE9, 0x0F, 0x40, 0xF9,                             // LDR             X9, [SP,#0x30+var_18]
             0x1F, 0x01, 0x09, 0xEB,                             // CMP             X8, X9
@@ -196,13 +217,13 @@ namespace MonoHook
             0xF7, 0xFF, 0xFF, 0x17,                             // B               loc_590
             //                              ; ---------------------------------------------------------------------------
 
-            //                              loc_5B8                                 ; CODE XREF: mono_arch_flush_icache(uchar *, int)+40↑j
+            //                              loc_5B8                                 ; CODE XREF: mono_arch_flush_icache(uchar *, int)+40(up)j
             0x9F, 0x3B, 0x03, 0xD5,                             // DSB             ISH
             0xE8, 0x17, 0x40, 0xF9,                             // LDR             X8, [SP,#0x30+var_8]
             0x08, 0xF5, 0x7E, 0x92,                             // AND             X8, X8, #0xFFFFFFFFFFFFFFFC
             0xE8, 0x0B, 0x00, 0xF9,                             // STR             X8, [SP,#0x30+var_20]
 
-            //                              loc_5C8                                 ; CODE XREF: mono_arch_flush_icache(uchar *, int)+90↓j
+            //                              loc_5C8                                 ; CODE XREF: mono_arch_flush_icache(uchar *, int)+90(down)j
             0xE8, 0x0B, 0x40, 0xF9,                             // LDR             X8, [SP,#0x30+var_20]
             0xE9, 0x0F, 0x40, 0xF9,                             // LDR             X9, [SP,#0x30+var_18]
             0x1F, 0x01, 0x09, 0xEB,                             // CMP             X8, X9
@@ -215,7 +236,7 @@ namespace MonoHook
             0xF7, 0xFF, 0xFF, 0x17,                             // B               loc_5C8
             //                               ; ---------------------------------------------------------------------------
 
-            //                               loc_5F0                                 ; CODE XREF: mono_arch_flush_icache(uchar *, int)+78↑j
+            //                               loc_5F0                                 ; CODE XREF: mono_arch_flush_icache(uchar *, int)+78(up)j
             0x9F, 0x3B, 0x03, 0xD5,                             // DSB             ISH
             0xDF, 0x3F, 0x03, 0xD5,                             // ISB
             0xFF, 0xC3, 0x00, 0x91,                             // ADD             SP, SP, #0x30 ; '0'
@@ -245,24 +266,26 @@ namespace MonoHook
 
 #else
         [Flags]
-        public enum MmapProts : int {
-            PROT_READ       = 0x1,
-            PROT_WRITE      = 0x2,
-            PROT_EXEC       = 0x4,
-            PROT_NONE       = 0x0,
-            PROT_GROWSDOWN  = 0x01000000,
-            PROT_GROWSUP    = 0x02000000,
+        public enum MmapProts : int
+        {
+            PROT_READ = 0x1,
+            PROT_WRITE = 0x2,
+            PROT_EXEC = 0x4,
+            PROT_NONE = 0x0,
+            PROT_GROWSDOWN = 0x01000000,
+            PROT_GROWSUP = 0x02000000,
         }
 
         [DllImport("libc", SetLastError = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern int mprotect(IntPtr start, IntPtr len, MmapProts prot);
-    
-        public static unsafe void SetMemPerms(IntPtr start, ulong len, MmapProts prot) {
+
+        public static unsafe void SetMemPerms(IntPtr start, ulong len, MmapProts prot)
+        {
             var requiredAddr = GetPageAlignedAddr(start.ToInt64(), (int)len);
             long startPage = requiredAddr.Key;
             long endPage = requiredAddr.Value;
 
-            if (mprotect((IntPtr) startPage, (IntPtr) (endPage - startPage), prot) != 0)
+            if (mprotect((IntPtr)startPage, (IntPtr)(endPage - startPage), prot) != 0)
                 throw new Exception($"mprotect with prot:{prot} fail!");
         }
 #endif

@@ -50,7 +50,7 @@ namespace HybridCLR
         /// </summary>
         /// <param name="method"></param>
         /// <returns>return true if method is jited, return false if method can't be jited </returns>
-        /// 
+        ///
 #if UNITY_EDITOR
         public static bool PreJitMethod(MethodInfo method)
         {

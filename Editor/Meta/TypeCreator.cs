@@ -50,62 +50,77 @@ namespace HybridCLR.Meta
             }
             switch (type.ElementType)
             {
-            case ElementType.Void: return TypeInfo.s_void;
-            case ElementType.Boolean: return TypeInfo.s_u1;
-            case ElementType.I1: return TypeInfo.s_i1;
-            case ElementType.U1: return TypeInfo.s_u1;
-            case ElementType.I2: return TypeInfo.s_i2;
-            case ElementType.Char:
-            case ElementType.U2: return TypeInfo.s_u2;
-            case ElementType.I4: return TypeInfo.s_i4;
-            case ElementType.U4: return TypeInfo.s_u4;
-            case ElementType.I8: return TypeInfo.s_i8;
-            case ElementType.U8: return TypeInfo.s_u8;
-            case ElementType.R4: return TypeInfo.s_r4;
-            case ElementType.R8: return TypeInfo.s_r8;
-            case ElementType.I: return TypeInfo.s_i;
-            case ElementType.U:
-            case ElementType.String:
-            case ElementType.Ptr:
-            case ElementType.ByRef:
-            case ElementType.Class:
-            case ElementType.Array:
-            case ElementType.SZArray:
-            case ElementType.FnPtr:
-            case ElementType.Object:
-            case ElementType.Module:
-            case ElementType.Var:
-            case ElementType.MVar:
-            return TypeInfo.s_u;
-            case ElementType.TypedByRef: return TypeInfo.s_typedByRef;
-            case ElementType.ValueType:
-            {
-                TypeDef typeDef = type.ToTypeDefOrRef().ResolveTypeDef();
-                if (typeDef == null)
-                {
-                    throw new Exception($"type:{type} definition could not be found. Please try `HybridCLR/Genergate/LinkXml`, then Build once to generate the AOT dll, and then regenerate the bridge function");
-                }
-                if (typeDef.IsEnum)
-                {
-                    return CreateTypeInfo(typeDef.GetEnumUnderlyingType());
-                }
-                return CreateValueType(type);
-            }
-            case ElementType.GenericInst:
-            {
-                GenericInstSig gis = (GenericInstSig)type;
-                if (!gis.GenericType.IsValueType)
-                {
+                case ElementType.Void:
+                    return TypeInfo.s_void;
+                case ElementType.Boolean:
+                    return TypeInfo.s_u1;
+                case ElementType.I1:
+                    return TypeInfo.s_i1;
+                case ElementType.U1:
+                    return TypeInfo.s_u1;
+                case ElementType.I2:
+                    return TypeInfo.s_i2;
+                case ElementType.Char:
+                case ElementType.U2:
+                    return TypeInfo.s_u2;
+                case ElementType.I4:
+                    return TypeInfo.s_i4;
+                case ElementType.U4:
+                    return TypeInfo.s_u4;
+                case ElementType.I8:
+                    return TypeInfo.s_i8;
+                case ElementType.U8:
+                    return TypeInfo.s_u8;
+                case ElementType.R4:
+                    return TypeInfo.s_r4;
+                case ElementType.R8:
+                    return TypeInfo.s_r8;
+                case ElementType.I:
+                    return TypeInfo.s_i;
+                case ElementType.U:
+                case ElementType.String:
+                case ElementType.Ptr:
+                case ElementType.ByRef:
+                case ElementType.Class:
+                case ElementType.Array:
+                case ElementType.SZArray:
+                case ElementType.FnPtr:
+                case ElementType.Object:
+                case ElementType.Module:
+                case ElementType.Var:
+                case ElementType.MVar:
                     return TypeInfo.s_u;
-                }
-                TypeDef typeDef = gis.GenericType.ToTypeDefOrRef().ResolveTypeDef();
-                if (typeDef.IsEnum)
+                case ElementType.TypedByRef:
+                    return TypeInfo.s_typedByRef;
+                case ElementType.ValueType:
                 {
-                    return CreateTypeInfo(typeDef.GetEnumUnderlyingType());
+                    TypeDef typeDef = type.ToTypeDefOrRef().ResolveTypeDef();
+                    if (typeDef == null)
+                    {
+                        throw new Exception($"type:{type} definition could not be found. Please try `HybridCLR/Genergate/LinkXml`, then Build once to generate the AOT dll, and then regenerate the bridge function");
+                    }
+                    if (typeDef.IsEnum)
+                    {
+                        return CreateTypeInfo(typeDef.GetEnumUnderlyingType());
+                    }
+                    return CreateValueType(type);
                 }
-                return CreateValueType(type);
-            }
-            default: throw new NotSupportedException($"{type.ElementType}");
+                case ElementType.GenericInst:
+                {
+                    GenericInstSig gis = (GenericInstSig)type;
+                    if (!gis.GenericType.IsValueType)
+                    {
+                        return TypeInfo.s_u;
+                    }
+                    TypeDef typeDef = gis.GenericType.ToTypeDefOrRef().ResolveTypeDef();
+                    if (typeDef.IsEnum)
+                    {
+                        return CreateTypeInfo(typeDef.GetEnumUnderlyingType());
+                    }
+                    return CreateValueType(type);
+                }
+                default:
+                    throw new NotSupportedException($"{type.ElementType}");
             }
         }
 

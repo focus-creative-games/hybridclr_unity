@@ -65,28 +65,28 @@ namespace HybridCLR.Meta
                 }
                 switch (inst.Operand)
                 {
-                case IMethod met:
-                {
-                    if (!met.IsMethod)
+                    case IMethod met:
                     {
-                        continue;
+                        if (!met.IsMethod)
+                        {
+                            continue;
+                        }
+                        var resolveMet = GenericMethod.ResolveMethod(met, ctx)?.ToGenericShare();
+                        if (resolveMet == null)
+                        {
+                            continue;
+                        }
+                        effectInsts.Add(met);
+                        _onNewMethod(method, klassGenericInst, methodGenericInst, resolveMet);
+                        break;
                     }
-                    var resolveMet = GenericMethod.ResolveMethod(met, ctx)?.ToGenericShare();
-                    if (resolveMet == null)
+                    case ITokenOperand token:
                     {
-                        continue;
+                        //GenericParamContext paramContext = method.HasGenericParameters || method.DeclaringType.HasGenericParameters ?
+                        //            new GenericParamContext(method.DeclaringType, method) : default;
+                        //method.Module.ResolveToken(token.MDToken, paramContext);
+                        break;
                     }
-                    effectInsts.Add(met);
-                    _onNewMethod(method, klassGenericInst, methodGenericInst, resolveMet);
-                    break;
-                }
-                case ITokenOperand token:
-                {
-                    //GenericParamContext paramContext = method.HasGenericParameters || method.DeclaringType.HasGenericParameters ?
-                    //            new GenericParamContext(method.DeclaringType, method) : default;
-                    //method.Module.ResolveToken(token.MDToken, paramContext);
-                    break;
-                }
                 }
             }
             _methodEffectInsts.TryAdd(method, effectInsts);

@@ -86,22 +86,38 @@ namespace HybridCLR.Meta
         {
             switch (PorType)
             {
-            case ParamOrReturnType.VOID: return "v";
-            case ParamOrReturnType.I1: return "i1";
-            case ParamOrReturnType.U1: return "u1";
-            case ParamOrReturnType.I2: return "i2";
-            case ParamOrReturnType.U2: return "u2";
-            case ParamOrReturnType.I4: return "i4";
-            case ParamOrReturnType.U4: return "u4";
-            case ParamOrReturnType.I8: return "i8";
-            case ParamOrReturnType.U8: return "u8";
-            case ParamOrReturnType.R4: return "r4";
-            case ParamOrReturnType.R8: return "r8";
-            case ParamOrReturnType.I: return "i";
-            case ParamOrReturnType.U: return "u";
-            case ParamOrReturnType.TYPEDBYREF: return strTypedByRef;
-            case ParamOrReturnType.STRUCT: return $"s{_typeId}";
-            default: throw new NotSupportedException(PorType.ToString());
+                case ParamOrReturnType.VOID:
+                    return "v";
+                case ParamOrReturnType.I1:
+                    return "i1";
+                case ParamOrReturnType.U1:
+                    return "u1";
+                case ParamOrReturnType.I2:
+                    return "i2";
+                case ParamOrReturnType.U2:
+                    return "u2";
+                case ParamOrReturnType.I4:
+                    return "i4";
+                case ParamOrReturnType.U4:
+                    return "u4";
+                case ParamOrReturnType.I8:
+                    return "i8";
+                case ParamOrReturnType.U8:
+                    return "u8";
+                case ParamOrReturnType.R4:
+                    return "r4";
+                case ParamOrReturnType.R8:
+                    return "r8";
+                case ParamOrReturnType.I:
+                    return "i";
+                case ParamOrReturnType.U:
+                    return "u";
+                case ParamOrReturnType.TYPEDBYREF:
+                    return strTypedByRef;
+                case ParamOrReturnType.STRUCT:
+                    return $"s{_typeId}";
+                default:
+                    throw new NotSupportedException(PorType.ToString());
             }
             ;
         }
@@ -110,22 +126,38 @@ namespace HybridCLR.Meta
         {
             switch (PorType)
             {
-            case ParamOrReturnType.VOID: return "void";
-            case ParamOrReturnType.I1: return "int8_t";
-            case ParamOrReturnType.U1: return "uint8_t";
-            case ParamOrReturnType.I2: return "int16_t";
-            case ParamOrReturnType.U2: return "uint16_t";
-            case ParamOrReturnType.I4: return "int32_t";
-            case ParamOrReturnType.U4: return "uint32_t";
-            case ParamOrReturnType.I8: return "int64_t";
-            case ParamOrReturnType.U8: return "uint64_t";
-            case ParamOrReturnType.R4: return "float";
-            case ParamOrReturnType.R8: return "double";
-            case ParamOrReturnType.I: return "intptr_t";
-            case ParamOrReturnType.U: return "uintptr_t";
-            case ParamOrReturnType.TYPEDBYREF: return "Il2CppTypedRef";
-            case ParamOrReturnType.STRUCT: return $"__struct_{_typeId}__";
-            default: throw new NotImplementedException(PorType.ToString());
+                case ParamOrReturnType.VOID:
+                    return "void";
+                case ParamOrReturnType.I1:
+                    return "int8_t";
+                case ParamOrReturnType.U1:
+                    return "uint8_t";
+                case ParamOrReturnType.I2:
+                    return "int16_t";
+                case ParamOrReturnType.U2:
+                    return "uint16_t";
+                case ParamOrReturnType.I4:
+                    return "int32_t";
+                case ParamOrReturnType.U4:
+                    return "uint32_t";
+                case ParamOrReturnType.I8:
+                    return "int64_t";
+                case ParamOrReturnType.U8:
+                    return "uint64_t";
+                case ParamOrReturnType.R4:
+                    return "float";
+                case ParamOrReturnType.R8:
+                    return "double";
+                case ParamOrReturnType.I:
+                    return "intptr_t";
+                case ParamOrReturnType.U:
+                    return "uintptr_t";
+                case ParamOrReturnType.TYPEDBYREF:
+                    return "Il2CppTypedRef";
+                case ParamOrReturnType.STRUCT:
+                    return $"__struct_{_typeId}__";
+                default:
+                    throw new NotImplementedException(PorType.ToString());
             }
             ;
         }

@@ -1,5 +1,25 @@
+// Copyright 2026 Code Philosophy
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
 /*
- Desc: 一个可以运行时 Hook Mono 方法的工具，让你可以无需修改 UnityEditor.dll 等文件就可以重写其函数功能
+ Desc: Hooks Mono methods at runtime to replace their behavior without modifying files such as UnityEditor.dll.
  Author: Misaka Mikoto
  Github: https://github.com/Misaka-Mikoto-Tech/MonoHook
  */
@@ -14,7 +34,7 @@ using UnityEngine;
 
 
 /*
->>>>>>> 原始 UnityEditor.LogEntries.Clear 一型(.net 4.x)
+Disassembly: Original UnityEditor.LogEntries.Clear, variant 1 (.NET 4.x)
 0000000000403A00 < | 55                                 | push rbp                                     |
 0000000000403A01   | 48 8B EC                           | mov rbp,rsp                                  |
 0000000000403A04   | 48 81 EC 80 00 00 00               | sub rsp,80                                   |
@@ -32,7 +52,7 @@ using UnityEngine;
 0000000000403A3D   | 49 BB 08 2D 1E 1A FE 7F 00 00      | mov r11,7FFE1A1E2D08                         |
 
 
->>>>>>> 二型(.net 2.x)
+Disassembly: Variant 2 (.NET 2.x)
 0000000000403E8F   | 55                                 | push rbp                                     |
 0000000000403E90   | 48 8B EC                           | mov rbp,rsp                                  |
 0000000000403E93   | 48 83 EC 70                        | sub rsp,70                                   |
@@ -63,7 +83,7 @@ il2cpp:00000000003DE72C F3 03 01 2A                             MOV             
 namespace MonoHook
 {
     /// <summary>
-    /// Hook 类，用来 Hook 某个 C# 方法
+    /// Hooks a C# method.
     /// </summary>
     public unsafe class MethodHook
     {
@@ -71,11 +91,11 @@ namespace MonoHook
         public bool isHooked { get; private set; }
         public bool isPlayModeHook { get; private set; }
 
-        public MethodBase targetMethod { get; private set; }       // 需要被hook的目标方法
-        public MethodBase replacementMethod { get; private set; }  // 被hook后的替代方法
-        public MethodBase proxyMethod { get; private set; }        // 目标方法的代理方法(可以通过此方法调用被hook后的原方法)
+        public MethodBase targetMethod { get; private set; }       // The target method to hook.
+        public MethodBase replacementMethod { get; private set; }  // The replacement method used after hooking.
+        public MethodBase proxyMethod { get; private set; }        // A proxy for calling the original method after hooking.
 
-        private IntPtr _targetPtr;          // 目标方法被 jit 后的地址指针
+        private IntPtr _targetPtr;          // Address of the target method after JIT compilation.
         private IntPtr _replacementPtr;
         private IntPtr _proxyPtr;
 
@@ -83,7 +103,7 @@ namespace MonoHook
 
 #if UNITY_EDITOR && !UNITY_2020_3_OR_NEWER
         /// <summary>
-        /// call `MethodInfo.MethodHandle.GetFunctionPointer()` 
+        /// call `MethodInfo.MethodHandle.GetFunctionPointer()`
         /// will visit static class `UnityEditor.IMGUI.Controls.TreeViewGUI.Styles` and invoke its static constructor,
         /// and init static filed `foldout`, but `GUISKin.current` is null now,
         /// so we should wait until `GUISKin.current` has a valid value
@@ -99,11 +119,11 @@ namespace MonoHook
         }
 
         /// <summary>
-        /// 创建一个 Hook
+        /// Creates a hook.
         /// </summary>
-        /// <param name="targetMethod">需要替换的目标方法</param>
-        /// <param name="replacementMethod">准备好的替换方法</param>
-        /// <param name="proxyMethod">如果还需要调用原始目标方法，可以通过此参数的方法调用，如果不需要可以填 null</param>
+        /// <param name="targetMethod">The target method to replace.</param>
+        /// <param name="replacementMethod">The prepared replacement method.</param>
+        /// <param name="proxyMethod">A proxy for calling the original target method, or null if it is not needed.</param>
         public MethodHook(MethodBase targetMethod, MethodBase replacementMethod, MethodBase proxyMethod, string data = "")
         {
             this.targetMethod = targetMethod;
@@ -116,13 +136,13 @@ namespace MonoHook
 
         public void Install()
         {
-            if (LDasm.IsiOS()) // iOS 不支持修改 code 所在区域 page
+            if (LDasm.IsiOS()) // iOS does not allow modifying pages that contain code.
                 return;
 
             if (isHooked)
                 return;
 
-#if UNITY_EDITOR && !UNITY_2020_3_OR_NEWER 
+#if UNITY_EDITOR && !UNITY_2020_3_OR_NEWER
             if (s_fi_GUISkin_current.GetValue(null) != null)
                 DoInstall();
             else
@@ -159,7 +179,7 @@ namespace MonoHook
 #if ENABLE_HOOK_DEBUG
                     UnityEngine.Debug.Log($"Original [{targetMethod.DeclaringType.Name}.{targetMethod.Name}]: {HookUtils.HexToString(_targetPtr.ToPointer(), 64, -16)}");
                     UnityEngine.Debug.Log($"Original [{replacementMethod.DeclaringType.Name}.{replacementMethod.Name}]: {HookUtils.HexToString(_replacementPtr.ToPointer(), 64, -16)}");
-                    if(proxyMethod != null)
+                    if (proxyMethod != null)
                         UnityEngine.Debug.Log($"Original [{proxyMethod.DeclaringType.Name}.{proxyMethod.Name}]: {HookUtils.HexToString(_proxyPtr.ToPointer(), 64, -16)}");
 #endif
 
@@ -169,7 +189,7 @@ namespace MonoHook
 #if ENABLE_HOOK_DEBUG
                     UnityEngine.Debug.Log($"New [{targetMethod.DeclaringType.Name}.{targetMethod.Name}]: {HookUtils.HexToString(_targetPtr.ToPointer(), 64, -16)}");
                     UnityEngine.Debug.Log($"New [{replacementMethod.DeclaringType.Name}.{replacementMethod.Name}]: {HookUtils.HexToString(_replacementPtr.ToPointer(), 64, -16)}");
-                    if(proxyMethod != null)
+                    if (proxyMethod != null)
                         UnityEngine.Debug.Log($"New [{proxyMethod.DeclaringType.Name}.{proxyMethod.Name}]: {HookUtils.HexToString(_proxyPtr.ToPointer(), 64, -16)}");
 #endif
                 }
@@ -199,7 +219,7 @@ namespace MonoHook
                 }
             }
 
-            if(proxyMethod != null)
+            if (proxyMethod != null)
             {
                 methodName = $"{proxyMethod.DeclaringType.Name}.{proxyMethod.Name}";
                 int codeSize = proxyMethod.GetMethodBody().GetILAsByteArray().Length;
@@ -227,7 +247,7 @@ namespace MonoHook
                         _codePatcher = new CodePatcher_arm64_near(_targetPtr, _replacementPtr, _proxyPtr);
                     else
                     {
-                        UnityEngine.Debug.Log($"[MonoHook] {targetMethod.DeclaringType.Name}.{targetMethod.Name}: address offset {addrOffset / (1024 * 1024)}MB exceeds ±128MB, use arm64 far jump");
+                        UnityEngine.Debug.Log($"[MonoHook] {targetMethod.DeclaringType.Name}.{targetMethod.Name}: address offset {addrOffset / (1024 * 1024)}MB exceeds +/-128MB, use arm64 far jump");
                         _codePatcher = new CodePatcher_arm64_far(_targetPtr, _replacementPtr, _proxyPtr);
                     }
                 }
@@ -253,7 +273,7 @@ namespace MonoHook
         }
 
         /// <summary>
-        /// 获取对应函数jit后的native code的地址
+        /// Gets the native code address of the JIT-compiled method.
         /// </summary>
         private bool GetFunctionAddr()
         {
@@ -281,14 +301,14 @@ namespace MonoHook
         }
 
 
-        [StructLayout(LayoutKind.Sequential, Pack = 1)] // 好像在 IL2CPP 里无效
+        [StructLayout(LayoutKind.Sequential, Pack = 1)] // Apparently ineffective in IL2CPP.
         private struct __ForCopy
         {
             public long __dummy;
             public MethodBase method;
         }
         /// <summary>
-        /// 获取方法指令地址
+        /// Gets the method instruction address.
         /// </summary>
         /// <param name="method"></param>
         /// <returns></returns>

@@ -75,6 +75,9 @@ namespace HybridCLR.CodeGen.Il2CppDef
             cw.WriteLine($"#define HYBRIDCLR_TUANJIE_VERSION 10000");
 #endif
 
+            int enableInterpreterProfiler = Settings.HybridCLRSettings.instance.enableInterpreterProfiler ? 1 : 0;
+            cw.WriteLine($"#define HYBRIDCLR_ENABLE_INTERPRETER_PROFILER {enableInterpreterProfiler}");
+
             Directory.CreateDirectory(Path.GetDirectoryName(_options.UnityVersionOutputFile));
             cw.Save(_options.UnityVersionOutputFile);
             Debug.Log($"[HybridCLR.Il2CppDef.Generator] output:{_options.UnityVersionOutputFile}");

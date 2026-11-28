@@ -33,6 +33,9 @@ namespace HybridCLR.Settings
         [Tooltip("enable HybridCLR")]
         public bool enable = true;
 
+        [Tooltip("enable HybridCLR interpreter profiler")]
+        public bool enableInterpreterProfiler = false;
+
         [Tooltip("use il2cpp in unity editor installation location")]
         public bool useGlobalIl2cpp;
 

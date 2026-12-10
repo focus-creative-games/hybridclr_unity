@@ -1,5 +1,23 @@
 # ReleaseLog
 
+## 9.2.0
+
+Release Data: 2026-12-10.
+
+### Runtime
+
+- fix: correct token assignment for generic array methods to ensure accurate reflection metadata
+- fix: GetReflectionTypeFromName support resolve type from netstandard
+- fix: fix unordered floating-point comparisons and branch generation
+- fix: support wrapped delegate runtime methods
+- feat: gate interpreter profiling on the project setting
+
+### Editor
+
+- fix: use shared IL2CPP toolchain on macOS Unity 6000.3
+- feat: add interpreter profiler setting
+- style: standardize C# formatting and editorconfig
+
 ## 9.1.0
 
 Release Data: 2026-11-10.

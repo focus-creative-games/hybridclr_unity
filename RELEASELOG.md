@@ -1,5 +1,13 @@
 # ReleaseLog
 
+## 9.2.1
+
+Release Data: 2026-12-11.
+
+### Runtime
+
+- fix(6000.3.x): resolve parameter metadata from the method definition
+
 ## 9.2.0
 
 Release Data: 2026-12-10.

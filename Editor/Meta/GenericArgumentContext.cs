@@ -46,81 +46,81 @@ namespace HybridCLR.Meta
             typeSig = typeSig.RemovePinnedAndModifiers();
             switch (typeSig.ElementType)
             {
-                case ElementType.Ptr:
-                    return new PtrSig(Resolve(typeSig.Next));
-                case ElementType.ByRef:
-                    return new ByRefSig(Resolve(typeSig.Next));
+            case ElementType.Ptr:
+                return new PtrSig(Resolve(typeSig.Next));
+            case ElementType.ByRef:
+                return new ByRefSig(Resolve(typeSig.Next));
 
-                case ElementType.SZArray:
-                    return new SZArraySig(Resolve(typeSig.Next));
-                case ElementType.Array:
-                {
-                    var ara = (ArraySig)typeSig;
-                    return new ArraySig(Resolve(typeSig.Next), ara.Rank, ara.Sizes, ara.LowerBounds);
-                }
+            case ElementType.SZArray:
+                return new SZArraySig(Resolve(typeSig.Next));
+            case ElementType.Array:
+            {
+                var ara = (ArraySig)typeSig;
+                return new ArraySig(Resolve(typeSig.Next), ara.Rank, ara.Sizes, ara.LowerBounds);
+            }
 
-                case ElementType.Var:
+            case ElementType.Var:
+            {
+                GenericVar genericVar = (GenericVar)typeSig;
+                var newSig = Resolve(typeArgsStack, genericVar.Number);
+                if (newSig == null)
                 {
-                    GenericVar genericVar = (GenericVar)typeSig;
-                    var newSig = Resolve(typeArgsStack, genericVar.Number);
-                    if (newSig == null)
-                    {
-                        throw new Exception();
-                    }
-                    return newSig;
+                    throw new Exception();
                 }
+                return newSig;
+            }
 
-                case ElementType.MVar:
+            case ElementType.MVar:
+            {
+                GenericMVar genericVar = (GenericMVar)typeSig;
+                var newSig = Resolve(methodArgsStack, genericVar.Number);
+                if (newSig == null)
                 {
-                    GenericMVar genericVar = (GenericMVar)typeSig;
-                    var newSig = Resolve(methodArgsStack, genericVar.Number);
-                    if (newSig == null)
-                    {
-                        throw new Exception();
-                    }
-                    return newSig;
+                    throw new Exception();
                 }
-                case ElementType.GenericInst:
-                {
-                    var gia = (GenericInstSig)typeSig;
-                    return new GenericInstSig(gia.GenericType, gia.GenericArguments.Select(ga => Resolve(ga)).ToList());
-                }
+                return newSig;
+            }
+            case ElementType.GenericInst:
+            {
+                var gia = (GenericInstSig)typeSig;
+                return new GenericInstSig(gia.GenericType, gia.GenericArguments.Select(ga => Resolve(ga)).ToList());
+            }
 
-                case ElementType.FnPtr:
+            case ElementType.FnPtr:
+            {
+                var fptr = (FnPtrSig)typeSig;
+                var cs = fptr.Signature;
+                CallingConventionSig ccs;
+                switch (cs)
                 {
-                    var fptr = (FnPtrSig)typeSig;
-                    var cs = fptr.Signature;
-                    CallingConventionSig ccs;
-                    switch (cs)
-                    {
-                        case MethodSig ms:
-                        {
-                            ccs = new MethodSig(ms.GetCallingConvention(), ms.GenParamCount, Resolve(ms.RetType), ms.Params.Select(p => Resolve(p)).ToList());
-                            break;
-                        }
-                        case PropertySig ps:
-                        {
-                            ccs = new PropertySig(ps.HasThis, Resolve(ps.RetType));
-                            break;
-                        }
-                        case GenericInstMethodSig gims:
-                        {
-                            ccs = new GenericInstMethodSig(gims.GenericArguments.Select(ga => Resolve(ga)).ToArray());
-                            break;
-                        }
-                        default:
-                            throw new NotSupportedException(cs.ToString());
-                    }
-                    return new FnPtrSig(ccs);
+                case MethodSig ms:
+                {
+                    ccs = new MethodSig(ms.GetCallingConvention(), ms.GenParamCount, Resolve(ms.RetType), ms.Params.Select(p => Resolve(p)).ToList());
+                    break;
                 }
-
-                case ElementType.ValueArray:
+                case PropertySig ps:
                 {
-                    var vas = (ValueArraySig)typeSig;
-                    return new ValueArraySig(Resolve(vas.Next), vas.Size);
+                    ccs = new PropertySig(ps.HasThis, Resolve(ps.RetType));
+                    break;
+                }
+                case GenericInstMethodSig gims:
+                {
+                    ccs = new GenericInstMethodSig(gims.GenericArguments.Select(ga => Resolve(ga)).ToArray());
+                    break;
                 }
                 default:
-                    return typeSig;
+                    throw new NotSupportedException(cs.ToString());
+                }
+                return new FnPtrSig(ccs);
+            }
+
+            case ElementType.ValueArray:
+            {
+                var vas = (ValueArraySig)typeSig;
+                return new ValueArraySig(Resolve(vas.Next), vas.Size);
+            }
+            default:
+                return typeSig;
             }
         }
 

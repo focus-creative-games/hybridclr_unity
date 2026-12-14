@@ -76,43 +76,146 @@ namespace HybridCLR
         public static extern bool PreJitClass(Type type);
 #endif
 
-        /// <summary>
-        /// get the maximum number of StackObjects in the interpreter thread stack (size*8 represents the final memory size occupied
-        /// </summary>
-        /// <returns></returns>
-        public static int GetInterpreterThreadObjectStackSize()
-        {
-            return GetRuntimeOption(RuntimeOptionId.InterpreterThreadObjectStackSize);
-        }
+        /// <summary>Gets the main-thread interpreter object stack initial size.</summary>
+        public static int GetInterpreterThreadObjectStackSize() => GetInterpreterObjectStackSizeMain();
 
-        /// <summary>
-        /// set the maximum number of StackObjects for the interpreter thread stack (size*8 represents the final memory size occupied)
-        /// </summary>
-        /// <param name="size"></param>
+        /// <summary>Sets both main-thread and worker-thread interpreter object stack initial sizes.</summary>
         public static void SetInterpreterThreadObjectStackSize(int size)
         {
-            SetRuntimeOption(RuntimeOptionId.InterpreterThreadObjectStackSize, size);
+            if (size > GetInterpreterObjectStackMax())
+                SetInterpreterObjectStackMax(size);
+            SetInterpreterObjectStackSizeMain(size);
+            SetInterpreterObjectStackSizeWorker(size);
         }
 
+        /// <summary>Gets the main-thread interpreter frame stack initial size.</summary>
+        public static int GetInterpreterThreadFrameStackSize() => GetInterpreterFrameStackSizeMain();
 
-        /// <summary>
-        /// get the number of interpreter thread function frames (sizeof(InterpreterFrame)*size represents the final memory size occupied)
-        /// </summary>
-        /// <returns></returns>
-        public static int GetInterpreterThreadFrameStackSize()
-        {
-            return GetRuntimeOption(RuntimeOptionId.InterpreterThreadFrameStackSize);
-        }
-
-        /// <summary>
-        /// set the number of interpreter thread function frames (sizeof(InterpreterFrame)*size represents the final memory size occupied)
-        /// </summary>
-        /// <param name="size"></param>
+        /// <summary>Sets both main-thread and worker-thread interpreter frame stack initial sizes.</summary>
         public static void SetInterpreterThreadFrameStackSize(int size)
         {
-            SetRuntimeOption(RuntimeOptionId.InterpreterThreadFrameStackSize, size);
+            if (size > GetInterpreterFrameStackMax())
+                SetInterpreterFrameStackMax(size);
+            SetInterpreterFrameStackSizeMain(size);
+            SetInterpreterFrameStackSizeWorker(size);
         }
 
+        /// <summary>
+        /// Main-thread interpreter object-stack initial size (slot count; size*8 is approximate bytes).
+        /// </summary>
+        public static int GetInterpreterObjectStackSizeMain()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterObjectStackSizeMain);
+        }
+
+        public static void SetInterpreterObjectStackSizeMain(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterObjectStackSizeMain, size);
+        }
+
+        /// <summary>
+        /// Worker-thread interpreter object-stack initial size (slot count).
+        /// </summary>
+        public static int GetInterpreterObjectStackSizeWorker()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterObjectStackSizeWorker);
+        }
+
+        public static void SetInterpreterObjectStackSizeWorker(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterObjectStackSizeWorker, size);
+        }
+
+        /// <summary>
+        /// Interpreter object-stack maximum size / reserve upper bound (slot count).
+        /// </summary>
+        public static int GetInterpreterObjectStackMax()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterObjectStackMax);
+        }
+
+        public static void SetInterpreterObjectStackMax(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterObjectStackMax, size);
+        }
+
+        /// <summary>
+        /// Main-thread interpreter frame-stack initial size (frame count).
+        /// </summary>
+        public static int GetInterpreterFrameStackSizeMain()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterFrameStackSizeMain);
+        }
+
+        public static void SetInterpreterFrameStackSizeMain(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterFrameStackSizeMain, size);
+        }
+
+        /// <summary>
+        /// Worker-thread interpreter frame-stack initial size (frame count).
+        /// </summary>
+        public static int GetInterpreterFrameStackSizeWorker()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterFrameStackSizeWorker);
+        }
+
+        public static void SetInterpreterFrameStackSizeWorker(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterFrameStackSizeWorker, size);
+        }
+
+        /// <summary>
+        /// Interpreter frame-stack maximum size / reserve upper bound (frame count).
+        /// </summary>
+        public static int GetInterpreterFrameStackMax()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterFrameStackMax);
+        }
+
+        public static void SetInterpreterFrameStackMax(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterFrameStackMax, size);
+        }
+
+        /// <summary>
+        /// Main-thread interpreter exception-flow initial size.
+        /// </summary>
+        public static int GetInterpreterExceptionFlowSizeMain()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterExceptionFlowSizeMain);
+        }
+
+        public static void SetInterpreterExceptionFlowSizeMain(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterExceptionFlowSizeMain, size);
+        }
+
+        /// <summary>
+        /// Worker-thread interpreter exception-flow initial size.
+        /// </summary>
+        public static int GetInterpreterExceptionFlowSizeWorker()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterExceptionFlowSizeWorker);
+        }
+
+        public static void SetInterpreterExceptionFlowSizeWorker(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterExceptionFlowSizeWorker, size);
+        }
+
+        /// <summary>
+        /// Interpreter exception-flow maximum size / reserve upper bound.
+        /// </summary>
+        public static int GetInterpreterExceptionFlowMax()
+        {
+            return GetRuntimeOption(RuntimeOptionId.InterpreterExceptionFlowMax);
+        }
+
+        public static void SetInterpreterExceptionFlowMax(int size)
+        {
+            SetRuntimeOption(RuntimeOptionId.InterpreterExceptionFlowMax, size);
+        }
 
 #if UNITY_EDITOR
 

@@ -27,7 +27,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
@@ -191,7 +190,6 @@ namespace HybridCLR.Installer
         {
             string workDir = SettingsUtil.HybridCLRDataDir;
             Directory.CreateDirectory(workDir);
-            //BashUtil.RecreateDir(workDir);
 
             // clone hybridclr
             string hybridclrRepoURL = HybridCLRSettings.instance.hybridclrRepoURL;

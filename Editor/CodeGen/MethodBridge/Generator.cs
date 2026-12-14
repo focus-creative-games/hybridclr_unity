@@ -343,65 +343,65 @@ namespace HybridCLR.CodeGen.MethodBridge
             }
             switch (typeSig.ElementType)
             {
-                case ElementType.Void:
-                    return false;
-                case ElementType.Boolean:
-                case ElementType.I1:
-                case ElementType.U1:
-                case ElementType.I2:
-                case ElementType.Char:
-                case ElementType.U2:
-                case ElementType.I4:
-                case ElementType.U4:
-                case ElementType.I8:
-                case ElementType.U8:
-                case ElementType.R4:
-                case ElementType.R8:
-                case ElementType.I:
-                case ElementType.U:
-                case ElementType.Ptr:
-                case ElementType.ByRef:
-                case ElementType.FnPtr:
-                case ElementType.TypedByRef:
+            case ElementType.Void:
+                return false;
+            case ElementType.Boolean:
+            case ElementType.I1:
+            case ElementType.U1:
+            case ElementType.I2:
+            case ElementType.Char:
+            case ElementType.U2:
+            case ElementType.I4:
+            case ElementType.U4:
+            case ElementType.I8:
+            case ElementType.U8:
+            case ElementType.R4:
+            case ElementType.R8:
+            case ElementType.I:
+            case ElementType.U:
+            case ElementType.Ptr:
+            case ElementType.ByRef:
+            case ElementType.FnPtr:
+            case ElementType.TypedByRef:
+                return true;
+            case ElementType.String:
+            case ElementType.Class:
+            case ElementType.Array:
+            case ElementType.SZArray:
+            case ElementType.Object:
+            case ElementType.Module:
+            case ElementType.Var:
+            case ElementType.MVar:
+                return false;
+            case ElementType.ValueType:
+            {
+                TypeDef typeDef = typeSig.ToTypeDefOrRef().ResolveTypeDef();
+                if (typeDef == null)
+                {
+                    throw new Exception($"type:{typeSig} definition could not be found. Please try `HybridCLR/Genergate/LinkXml`, then Build once to generate the AOT dll, and then regenerate the bridge function");
+                }
+                if (typeDef.IsEnum)
+                {
                     return true;
-                case ElementType.String:
-                case ElementType.Class:
-                case ElementType.Array:
-                case ElementType.SZArray:
-                case ElementType.Object:
-                case ElementType.Module:
-                case ElementType.Var:
-                case ElementType.MVar:
+                }
+                return CalculateAnalyzeTypeInfoBasic(GetSharedTypeInfo(typeSig)).blittable;
+            }
+            case ElementType.GenericInst:
+            {
+                GenericInstSig gis = (GenericInstSig)typeSig;
+                if (!gis.GenericType.IsValueType)
+                {
                     return false;
-                case ElementType.ValueType:
-                {
-                    TypeDef typeDef = typeSig.ToTypeDefOrRef().ResolveTypeDef();
-                    if (typeDef == null)
-                    {
-                        throw new Exception($"type:{typeSig} definition could not be found. Please try `HybridCLR/Genergate/LinkXml`, then Build once to generate the AOT dll, and then regenerate the bridge function");
-                    }
-                    if (typeDef.IsEnum)
-                    {
-                        return true;
-                    }
-                    return CalculateAnalyzeTypeInfoBasic(GetSharedTypeInfo(typeSig)).blittable;
                 }
-                case ElementType.GenericInst:
+                TypeDef typeDef = gis.GenericType.ToTypeDefOrRef().ResolveTypeDef();
+                if (typeDef.IsEnum)
                 {
-                    GenericInstSig gis = (GenericInstSig)typeSig;
-                    if (!gis.GenericType.IsValueType)
-                    {
-                        return false;
-                    }
-                    TypeDef typeDef = gis.GenericType.ToTypeDefOrRef().ResolveTypeDef();
-                    if (typeDef.IsEnum)
-                    {
-                        return true;
-                    }
-                    return CalculateAnalyzeTypeInfoBasic(GetSharedTypeInfo(typeSig)).blittable;
+                    return true;
                 }
-                default:
-                    throw new NotSupportedException($"{typeSig.ElementType}");
+                return CalculateAnalyzeTypeInfoBasic(GetSharedTypeInfo(typeSig)).blittable;
+            }
+            default:
+                throw new NotSupportedException($"{typeSig.ElementType}");
             }
         }
 
@@ -751,19 +751,19 @@ namespace HybridCLR.CodeGen.MethodBridge
         {
             switch (conv)
             {
-                case 0:
-                case CallingConvention.Winapi:
-                    return "DEFAULT_CALL";
-                case CallingConvention.Cdecl:
-                    return "CDECL";
-                case CallingConvention.StdCall:
-                    return "STDCALL";
-                case CallingConvention.ThisCall:
-                    return "THISCALL";
-                case CallingConvention.FastCall:
-                    return "FASTCALL";
-                default:
-                    throw new NotSupportedException($"Unsupported CallingConvention {conv}");
+            case 0:
+            case CallingConvention.Winapi:
+                return "DEFAULT_CALL";
+            case CallingConvention.Cdecl:
+                return "CDECL";
+            case CallingConvention.StdCall:
+                return "STDCALL";
+            case CallingConvention.ThisCall:
+                return "THISCALL";
+            case CallingConvention.FastCall:
+                return "FASTCALL";
+            default:
+                throw new NotSupportedException($"Unsupported CallingConvention {conv}");
             }
         }
 
@@ -786,9 +786,9 @@ namespace HybridCLR.CodeGen.MethodBridge
                     cw.WriteLine("{");
                     cw.IncreaseIndent();
                     cw.WriteLine("il2cpp::vm::ScopedThreadAttacher _vmThreadHelper;");
-                    cw.WriteLine($"const MethodInfo* method = InterpreterModule::GetMethodInfoByReversePInvokeWrapperIndex({methodIndex});");
+                    cw.WriteLine($"const MethodInfo* method = MethodBridge::GetMethodInfoByReversePInvokeWrapperIndex({methodIndex});");
                     cw.WriteLine($"{methodTypeDef};");
-                    cw.WriteLine($"{(method.ReturnInfo.IsVoid ? "" : "return ")}((Callback)(method->methodPointerCallByInterp))({paramNameListWithoutMethodInfoStr});");
+                    cw.WriteLine($"{(method.ReturnInfo.IsVoid ? "" : "return ")}((Callback)(method->methodPointer))({paramNameListWithoutMethodInfoStr});");
                     cw.DecreaseIndent();
                     cw.WriteLine("}");
                     stubCodes.Add($"{{\"{methodInfo.Signature}\", (Il2CppMethodPointer)__ReversePInvokeMethod_{methodIndex}}},");
@@ -797,7 +797,7 @@ namespace HybridCLR.CodeGen.MethodBridge
             }
 
             cw.WriteLine();
-            cw.WriteLine("const ReversePInvokeMethodData hybridclr::interpreter::g_reversePInvokeMethodStub[]");
+            cw.WriteLine("const ReversePInvokeMethodData hybridclr::interp::g_reversePInvokeMethodStub[]");
             cw.WriteLine("{");
             cw.IncreaseIndent();
             foreach (var stub in stubCodes)
@@ -1037,78 +1037,78 @@ namespace HybridCLR.CodeGen.MethodBridge
             type = type.RemovePinnedAndModifiers();
             switch (type.ElementType)
             {
-                case ElementType.Void:
-                    return "v";
-                case ElementType.Boolean:
-                    return "u1";
-                case ElementType.I1:
-                    return "i1";
-                case ElementType.U1:
-                    return "u1";
-                case ElementType.I2:
-                    return "i2";
-                case ElementType.Char:
-                case ElementType.U2:
-                    return "u2";
-                case ElementType.I4:
-                    return "i4";
-                case ElementType.U4:
-                    return "u4";
-                case ElementType.I8:
-                    return "i8";
-                case ElementType.U8:
-                    return "u8";
-                case ElementType.R4:
-                    return "r4";
-                case ElementType.R8:
-                    return "r8";
-                case ElementType.I:
-                    return "i";
-                case ElementType.U:
-                case ElementType.String:
-                case ElementType.Ptr:
-                case ElementType.ByRef:
-                case ElementType.Class:
-                case ElementType.Array:
-                case ElementType.SZArray:
-                case ElementType.FnPtr:
-                case ElementType.Object:
+            case ElementType.Void:
+                return "v";
+            case ElementType.Boolean:
+                return "u1";
+            case ElementType.I1:
+                return "i1";
+            case ElementType.U1:
+                return "u1";
+            case ElementType.I2:
+                return "i2";
+            case ElementType.Char:
+            case ElementType.U2:
+                return "u2";
+            case ElementType.I4:
+                return "i4";
+            case ElementType.U4:
+                return "u4";
+            case ElementType.I8:
+                return "i8";
+            case ElementType.U8:
+                return "u8";
+            case ElementType.R4:
+                return "r4";
+            case ElementType.R8:
+                return "r8";
+            case ElementType.I:
+                return "i";
+            case ElementType.U:
+            case ElementType.String:
+            case ElementType.Ptr:
+            case ElementType.ByRef:
+            case ElementType.Class:
+            case ElementType.Array:
+            case ElementType.SZArray:
+            case ElementType.FnPtr:
+            case ElementType.Object:
+                return SigOfObj;
+            case ElementType.Module:
+            case ElementType.Var:
+            case ElementType.MVar:
+                throw new NotSupportedException($"ToFullName type:{type}");
+            case ElementType.TypedByRef:
+                return TypeInfo.strTypedByRef;
+            case ElementType.ValueType:
+            {
+                TypeDef typeDef = type.ToTypeDefOrRef().ResolveTypeDef();
+                if (typeDef == null)
+                {
+                    throw new Exception($"type:{type} definition could not be found. Please try `HybridCLR/Genergate/LinkXml`, then Build once to generate the AOT dll, and then regenerate the bridge function");
+                }
+                if (typeDef.IsEnum)
+                {
+                    return ToFullName(typeDef.GetEnumUnderlyingType());
+                }
+                return ToValueTypeFullName((ClassOrValueTypeSig)type);
+            }
+            case ElementType.GenericInst:
+            {
+                GenericInstSig gis = (GenericInstSig)type;
+                if (!gis.GenericType.IsValueType)
+                {
                     return SigOfObj;
-                case ElementType.Module:
-                case ElementType.Var:
-                case ElementType.MVar:
-                    throw new NotSupportedException($"ToFullName type:{type}");
-                case ElementType.TypedByRef:
-                    return TypeInfo.strTypedByRef;
-                case ElementType.ValueType:
-                {
-                    TypeDef typeDef = type.ToTypeDefOrRef().ResolveTypeDef();
-                    if (typeDef == null)
-                    {
-                        throw new Exception($"type:{type} definition could not be found. Please try `HybridCLR/Genergate/LinkXml`, then Build once to generate the AOT dll, and then regenerate the bridge function");
-                    }
-                    if (typeDef.IsEnum)
-                    {
-                        return ToFullName(typeDef.GetEnumUnderlyingType());
-                    }
-                    return ToValueTypeFullName((ClassOrValueTypeSig)type);
                 }
-                case ElementType.GenericInst:
+                TypeDef typeDef = gis.GenericType.ToTypeDefOrRef().ResolveTypeDef();
+                if (typeDef.IsEnum)
                 {
-                    GenericInstSig gis = (GenericInstSig)type;
-                    if (!gis.GenericType.IsValueType)
-                    {
-                        return SigOfObj;
-                    }
-                    TypeDef typeDef = gis.GenericType.ToTypeDefOrRef().ResolveTypeDef();
-                    if (typeDef.IsEnum)
-                    {
-                        return ToFullName(typeDef.GetEnumUnderlyingType());
-                    }
-                    return $"{ToValueTypeFullName(gis.GenericType)}<{string.Join(",", gis.GenericArguments.Select(a => ToFullName(a)))}>";
+                    return ToFullName(typeDef.GetEnumUnderlyingType());
                 }
-                default:
-                    throw new NotSupportedException($"{type.ElementType}");
+                return $"{ToValueTypeFullName(gis.GenericType)}<{string.Join(",", gis.GenericArguments.Select(a => ToFullName(a)))}>";
+            }
+            default:
+                throw new NotSupportedException($"{type.ElementType}");
             }
         }
 
@@ -1144,7 +1144,7 @@ namespace HybridCLR.CodeGen.MethodBridge
 
         private void GenerateStructureSignatureStub(List<TypeInfo> types, CodeWriter cw)
         {
-            cw.WriteLine("const FullName2Signature hybridclr::interpreter::g_fullName2SignatureStub[] = {");
+            cw.WriteLine("const FullName2Signature hybridclr::interp::g_fullName2SignatureStub[] = {");
             cw.IncreaseIndent();
             foreach (var type in types)
             {
@@ -1159,7 +1159,7 @@ namespace HybridCLR.CodeGen.MethodBridge
         private void GenerateManaged2NativeStub(List<MethodDesc> methods, CodeWriter cw)
         {
             cw.WriteLine();
-            cw.WriteLine("const Managed2NativeMethodInfo hybridclr::interpreter::g_managed2nativeStub[] = ");
+            cw.WriteLine("const Managed2NativeMethodInfo hybridclr::interp::g_managed2nativeStub[] = ");
             cw.WriteLine("{");
             cw.IncreaseIndent();
 
@@ -1176,7 +1176,7 @@ namespace HybridCLR.CodeGen.MethodBridge
         private void GenerateNative2ManagedStub(List<MethodDesc> methods, CodeWriter cw)
         {
             cw.WriteLine();
-            cw.WriteLine("const Native2ManagedMethodInfo hybridclr::interpreter::g_native2managedStub[] = ");
+            cw.WriteLine("const Native2ManagedMethodInfo hybridclr::interp::g_native2managedStub[] = ");
             cw.WriteLine("{");
             cw.IncreaseIndent();
 
@@ -1193,7 +1193,7 @@ namespace HybridCLR.CodeGen.MethodBridge
         private void GenerateAdjustThunkStub(List<MethodDesc> methods, CodeWriter cw)
         {
             cw.WriteLine();
-            cw.WriteLine("const NativeAdjustThunkMethodInfo hybridclr::interpreter::g_adjustThunkStub[] = ");
+            cw.WriteLine("const NativeAdjustThunkMethodInfo hybridclr::interp::g_adjustThunkStub[] = ");
             cw.WriteLine("{");
             cw.IncreaseIndent();
 
@@ -1227,7 +1227,7 @@ namespace HybridCLR.CodeGen.MethodBridge
             cw.WriteLine("{");
             cw.IncreaseIndent();
             cw.WriteLine($"typedef {method.ReturnInfo.Type.GetTypeName()} (*NativeMethod)({paramListStr});");
-            cw.WriteLine($"{(!method.ReturnInfo.IsVoid ? $"*({method.ReturnInfo.Type.GetTypeName()}*)ret = " : "")}((NativeMethod)(method->methodPointerCallByInterp))({paramNameListStr});");
+            cw.WriteLine($"{(!method.ReturnInfo.IsVoid ? $"*({method.ReturnInfo.Type.GetTypeName()}*)ret = " : "")}((NativeMethod)(method->methodPointer))({paramNameListStr});");
             cw.DecreaseIndent();
             cw.WriteLine("}");
         }
@@ -1325,7 +1325,7 @@ namespace HybridCLR.CodeGen.MethodBridge
         private void GenerateManaged2NativeFunctionPointerMethodStub(List<CalliMethodInfo> calliMethodSignatures, CodeWriter cw)
         {
             cw.WriteLine();
-            cw.WriteLine("const Managed2NativeFunctionPointerCallData hybridclr::interpreter::g_managed2NativeFunctionPointerCallStub[]");
+            cw.WriteLine("const Managed2NativeFunctionPointerCallData hybridclr::interp::g_managed2NativeFunctionPointerCallStub[]");
             cw.WriteLine("{");
             cw.IncreaseIndent();
             foreach (var method in calliMethodSignatures)

@@ -20,13 +20,28 @@
 
 namespace HybridCLR
 {
+    /// <summary>
+    /// Mirrors hybridclr::RuntimeOptionId in RuntimeConfig.h. Keep values in sync.
+    /// </summary>
     public enum RuntimeOptionId
     {
-        InterpreterThreadObjectStackSize = 1,
-        InterpreterThreadFrameStackSize = 2,
-        ThreadExceptionFlowSize = 3,
-        MaxMethodBodyCacheSize = 4,
-        MaxMethodInlineDepth = 5,
-        MaxInlineableMethodBodySize = 6,
+        /// <summary>Main-thread interpreter object stack initial size.</summary>
+        InterpreterObjectStackSizeMain = 1,
+        /// <summary>Worker-thread interpreter object stack initial size.</summary>
+        InterpreterObjectStackSizeWorker = 2,
+        /// <summary>Interpreter object stack max / reserve upper bound.</summary>
+        InterpreterObjectStackMax = 3,
+        /// <summary>Main-thread interpreter frame stack initial size.</summary>
+        InterpreterFrameStackSizeMain = 4,
+        /// <summary>Worker-thread interpreter frame stack initial size.</summary>
+        InterpreterFrameStackSizeWorker = 5,
+        /// <summary>Interpreter frame stack max / reserve upper bound.</summary>
+        InterpreterFrameStackMax = 6,
+        /// <summary>Main-thread interpreter exception flow initial size.</summary>
+        InterpreterExceptionFlowSizeMain = 7,
+        /// <summary>Worker-thread interpreter exception flow initial size.</summary>
+        InterpreterExceptionFlowSizeWorker = 8,
+        /// <summary>Interpreter exception flow max / reserve upper bound.</summary>
+        InterpreterExceptionFlowMax = 9,
     }
 }

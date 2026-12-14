@@ -24,9 +24,6 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
-#if !UNITY_2021_1_OR_NEWER
-using UnityEditor.Il2Cpp;
-#endif
 
 namespace HybridCLR.BuildProcessors
 {
@@ -35,59 +32,97 @@ namespace HybridCLR.BuildProcessors
 
         public int callbackOrder => 0;
 
-        public static string GetStripAssembliesDir2021(BuildTarget target)
+        public static string GetStripAssembliesDir(BuildTarget target)
         {
             string projectDir = SettingsUtil.ProjectDir;
+            string stripAssembliesDir;
             switch (target)
             {
-                case BuildTarget.StandaloneWindows:
-                case BuildTarget.StandaloneWindows64:
-                    return $"{projectDir}/Library/Bee/artifacts/WinPlayerBuildProgram/ManagedStripped";
-                case BuildTarget.StandaloneLinux64:
-                    return $"{projectDir}/Library/Bee/artifacts/LinuxPlayerBuildProgram/ManagedStripped";
-                case BuildTarget.WSAPlayer:
-                    return $"{projectDir}/Library/Bee/artifacts/UWPPlayerBuildProgram/ManagedStripped";
-                case BuildTarget.Android:
-                    return $"{projectDir}/Library/Bee/artifacts/Android/ManagedStripped";
+            case BuildTarget.StandaloneWindows:
+            case BuildTarget.StandaloneWindows64:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/WinPlayerBuildProgram/ManagedStripped";
+                break;
+            case BuildTarget.StandaloneLinux64:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/LinuxPlayerBuildProgram/ManagedStripped";
+                break;
+            case BuildTarget.WSAPlayer:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/UWPPlayerBuildProgram/ManagedStripped";
+                break;
+            case BuildTarget.Android:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/Android/ManagedStripped";
+                break;
 #if TUANJIE_2022_3_OR_NEWER
-                case BuildTarget.HMIAndroid:
-                    return $"{projectDir}/Library/Bee/artifacts/HMIAndroid/ManagedStripped";
+            case BuildTarget.HMIAndroid:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/HMIAndroid/ManagedStripped";
+                break;
 #endif
-                case BuildTarget.iOS:
+            case BuildTarget.iOS:
 #if UNITY_TVOS
-                case BuildTarget.tvOS:
+            case BuildTarget.tvOS:
 #endif
-                    return $"{projectDir}/Library/Bee/artifacts/iOS/ManagedStripped";
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/iOS/ManagedStripped";
+                break;
 #if UNITY_VISIONOS
-                case BuildTarget.VisionOS:
+            case BuildTarget.VisionOS:
 #if UNITY_6000_0_OR_NEWER
-                    return $"{projectDir}/Library/Bee/artifacts/VisionOS/ManagedStripped";
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/VisionOS/ManagedStripped";
+                break;
 #else
-                    return $"{projectDir}/Library/Bee/artifacts/iOS/ManagedStripped";
+                    stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/iOS/ManagedStripped";
+                    break;
 #endif
 #endif
-                case BuildTarget.WebGL:
-                    return $"{projectDir}/Library/Bee/artifacts/WebGL/ManagedStripped";
-                case BuildTarget.StandaloneOSX:
-                    return $"{projectDir}/Library/Bee/artifacts/MacStandalonePlayerBuildProgram/ManagedStripped";
-                case BuildTarget.PS4:
-                    return $"{projectDir}/Library/Bee/artifacts/PS4PlayerBuildProgram/ManagedStripped";
-                case BuildTarget.PS5:
-                    return $"{projectDir}/Library/Bee/artifacts/PS5PlayerBuildProgram/ManagedStripped";
-                case BuildTarget.GameCoreXboxOne:
-                case BuildTarget.GameCoreXboxSeries:
-                    return $"{projectDir}/Library/Bee/artifacts/GameCorePlayerBuildProgram/ManagedStripped";
+            case BuildTarget.WebGL:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/WebGL/ManagedStripped";
+                break;
+            case BuildTarget.StandaloneOSX:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/MacStandalonePlayerBuildProgram/ManagedStripped";
+                break;
+            case BuildTarget.PS4:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/PS4PlayerBuildProgram/ManagedStripped";
+                break;
+            case BuildTarget.PS5:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/PS5PlayerBuildProgram/ManagedStripped";
+                break;
+            case BuildTarget.GameCoreXboxOne:
+            case BuildTarget.GameCoreXboxSeries:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/GameCorePlayerBuildProgram/ManagedStripped";
+                break;
 #if UNITY_WEIXINMINIGAME
-                case BuildTarget.WeixinMiniGame:
-                    return $"{projectDir}/Library/Bee/artifacts/WeixinMiniGame/ManagedStripped";
+            case BuildTarget.WeixinMiniGame:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/WeixinMiniGame/ManagedStripped";
+                break;
 #endif
 #if UNITY_OPENHARMONY
-                case BuildTarget.OpenHarmony:
-                    return $"{projectDir}/Library/Bee/artifacts/OpenHarmonyPlayerBuildProgram/ManagedStripped";
+            case BuildTarget.OpenHarmony:
+                stripAssembliesDir = $"{projectDir}/Library/Bee/artifacts/OpenHarmonyPlayerBuildProgram/ManagedStripped";
+                break;
 #endif
-                default:
-                    return "";
+            default:
+                return "";
             }
+#if UNITY_6000_7_OR_NEWER
+            // Unity 6.7 writes linker output to ManagedStripped/{arch.DisplayName}.
+            // Discover the actual output instead of duplicating Bee's platform architecture mapping.
+            if (!Directory.Exists(stripAssembliesDir))
+            {
+                return "";
+            }
+            var architectureDirs = System.Array.FindAll(Directory.GetDirectories(stripAssembliesDir),
+                dir => Directory.GetFiles(dir, "*.dll").Length > 0);
+            if (architectureDirs.Length == 0)
+            {
+                return "";
+            }
+            System.Array.Sort(architectureDirs, System.StringComparer.Ordinal);
+            if (architectureDirs.Length > 1)
+            {
+                Debug.LogWarning($"[CopyStrippedAOTAssemblies] Multiple stripped assembly architectures found for {target}. Using {architectureDirs[0]}");
+            }
+            return architectureDirs[0];
+#else
+            return stripAssembliesDir;
+#endif
         }
 
         public static void CopyStripDlls(string srcStripDllPath, BuildTarget target)
@@ -114,7 +149,7 @@ namespace HybridCLR.BuildProcessors
         public void OnPostprocessBuild(BuildReport report)
         {
             BuildTarget target = report.summary.platform;
-            string srcStripDllPath = GetStripAssembliesDir2021(target);
+            string srcStripDllPath = GetStripAssembliesDir(target);
             if (!string.IsNullOrEmpty(srcStripDllPath) && Directory.Exists(srcStripDllPath))
             {
                 CopyStripDlls(srcStripDllPath, target);

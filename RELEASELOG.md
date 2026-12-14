@@ -1,5 +1,18 @@
 # ReleaseLog
 
+## 10.0.0
+
+Release Data: 2026-12-14.
+
+### Runtime
+
+- refactor: refactor transformer and interpreter implementaion
+- feat: support 6000.7.0
+
+### Editor
+
+- feat: support 6000.7.0
+
 ## 9.2.1
 
 Release Data: 2026-12-11.
@@ -641,7 +654,7 @@ Release Date: 2024-7-25.
 ### Editor
 
 - [fix] Fixes the bug where `GenerateMethodBridge` did not consider `ClassLayout`, `Layout`, and `FieldOffset` factors when calculating equivalent classes.
-- [fix] Fixes the bug where `PatchScriptingAssembliesJsonHook` throws an异常 when the `Library/PlayerDataCache` directory does not exist.
+- [fix] Fixes the bug where `PatchScriptingAssembliesJsonHook` throws an exception when the `Library/PlayerDataCache` directory does not exist.
 
 ## 6.3.0
 
@@ -835,7 +848,7 @@ Release Date: 2024-1-2.
 - [fix] Fixes the serious bug where the size of the instance of a not fully instantiated generic class is calculated as `sizeof(void*)`, resulting in an invalid and excessively large instance. This causes an error when using the generic base class instance to overwrite the instance type value set during `LayoutFieldsLocked` in `UpdateInstanceSizeForGenericClass`.
 - [change] Supports printing hot update stacks, although the order is not quite correct.
 - [change] Replaces IL2CPP_MALLOC with HYBRIDCLR_MALLOC and similar allocation functions.
-- [refactor] Refactorizes the Config interface to统一ly retrieve and set options through `GetRuntimeOption` and `SetRuntimeOption`.
+- [refactor] Refactorizes the Config interface to uniformly retrieve and set options through `GetRuntimeOption` and `SetRuntimeOption`.
 - [opt] Removes unnecessary memset operations on structures for `NewValueTypeVar` and `NewValueTypeInterpVar` instructions.
 
 ### Editor
@@ -867,9 +880,9 @@ Release Date: 2023-11-27.
 
 - [fix] Fixes the bug where `ConvertInvokeArgs` might pass non-aligned args, causing `CopyStackObject` to crash on platforms like armv7 that require memory alignment.
 - [fix] Fixes the serious bug where calculating `ClassFieldLayout` when the size is specified by `StructLayout`.
-- [fix] Fixes the bug where instructions like `bgt` do not double-negate the judgment, causing incorrect branch execution when comparing floating-point numbers with NaN due to不对称性.
+- [fix] Fixes the bug where instructions like `bgt` do not double-negate the judgment, causing incorrect branch execution when comparing floating-point numbers with NaN due to asymmetry.
 - [fix] Fixes the serious bug where `Class::FromGenericParameter` incorrectly sets `thread_static_fields_size=-1`, causing ThreadStatic memory allocation for it.
-- [opt] Allocates `Il2CppGenericInst`统一ly using `MetadataCache::GetGenericInst` to allocate unique pool objects, optimizing memory allocation.
+- [opt] Allocates `Il2CppGenericInst` uniformly using `MetadataCache::GetGenericInst` to allocate unique pool objects, optimizing memory allocation.
 - [opt] Since some Il2CppGenericInst in the Interpreter uses `MetadataCache::GetGenericInst` uniformly, compare `Il2CppGenericContext` by directly comparing class_inst and method_inst pointers.
 
 ### Editor
@@ -1224,7 +1237,7 @@ Release Date: 2023-07-03.
 
 ### Editor
 
-- [fix] Fixes the遗漏 RELEASELOG.md.meta file issue.
+- [fix] Fixes the missing RELEASELOG.md.meta file issue.
 
 ## 2.4.0
 

@@ -24,6 +24,7 @@
 using HybridCLR.Settings;
 using HybridCLR.Utils;
 using System;
+using System.Runtime.InteropServices;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
